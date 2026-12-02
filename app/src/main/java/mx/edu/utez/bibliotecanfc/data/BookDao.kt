@@ -23,6 +23,9 @@ interface BookDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsertAll(books: List<BookEntity>)
 
+    @Query("DELETE FROM books")
+    suspend fun deleteAll()
+
     @Query("DELETE FROM books WHERE id = :bookId")
     suspend fun deleteById(bookId: Long)
 }

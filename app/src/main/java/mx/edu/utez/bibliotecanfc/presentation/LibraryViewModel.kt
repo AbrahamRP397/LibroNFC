@@ -657,6 +657,9 @@ class LibraryViewModel(
 
     private suspend fun syncFromBackend() {
         val remoteBooks = requireBody(bookRepository.list())
+        // La respuesta remota es la fuente de verdad: elimina de Room títulos
+        // que ya no existen en el backend antes de volver a poblar la caché.
+        bookDao.deleteAll()
         bookDao.upsertAll(remoteBooks.map { it.toEntity() })
         _books.value = remoteBooks
         // Copias cacheadas por separado; un fallo de una lista no borra la caché previa.

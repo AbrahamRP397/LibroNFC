@@ -2,9 +2,11 @@ package mx.edu.utez.libronfc.service;
 
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
+import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Component;
 
 @Component
+@Profile("demo")
 public class DemoDataInitializer implements ApplicationRunner {
     private final LibraryService store;
 

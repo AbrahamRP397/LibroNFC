@@ -2,6 +2,7 @@ package mx.edu.utez.bibliotecanfc.data.models
 
 import mx.edu.utez.bibliotecanfc.data.BookEntity
 import mx.edu.utez.bibliotecanfc.data.CopyEntity
+import mx.edu.utez.bibliotecanfc.data.LoanSummary
 
 data class LoginRequestDto(val identifier: String)
 data class LoginResponseDto(val userId: String, val role: String, val authenticated: Boolean)
@@ -47,7 +48,20 @@ data class LoanDto(
     val conditionStatus: String? = null,
     val observations: String? = null
 ) {
-    fun toSummary() = LoanSummary(id, copyId, bookId, bookTitle, author, borrowerId, borrowedAtMillis, dueAtMillis, returnedAtMillis, returnedBy, conditionStatus, observations)
+    fun toSummary() = LoanSummary(
+        id,
+        copyId,
+        bookId,
+        bookTitle,
+        author,
+        borrowerId,
+        borrowedAtMillis,
+        dueAtMillis,
+        returnedAtMillis,
+        returnedBy,
+        conditionStatus,
+        observations
+    )
 }
 data class BorrowRequestDto(val copyId: Long, val borrowerId: String)
 data class ReturnRequestDto(val copyId: Long, val conditionStatus: String, val observations: String)
